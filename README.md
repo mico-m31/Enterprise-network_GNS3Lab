@@ -102,11 +102,7 @@ Parallel physical links between core switches (CSW1 ↔ CSW2) are bundled into a
 
 MSTP is used instead of plain STP/RSTP to prevent Layer 2 loops across the redundant access/distribution links while allowing different VLANs to use different forwarding topologies (load-balancing traffic across redundant uplinks by VLAN group, rather than blocking one uplink entirely for all VLANs).
 
-### 5.7 DHCP Server & DHCP Relay
-
-DHCP service is centralized on the edge routers (R1/R2) rather than distributed per-VLAN, with **DHCP relay** configured on each distribution switch's SVI to forward client DHCP requests from remote VLANs back to the central server. Handed-out DNS points to the internal Active Directory server, integrating IP assignment with domain services.
-
-### 5.8 NAT (PAT)
+### 5.7 NAT (PAT)
 
 R1 and R2 each perform NAT with port address translation (PAT) on their ISP-facing interfaces, allowing all internal private addressing (10.10.0.0/16 range) to share the two public-facing uplinks. This is appropriate for the network's actual requirement — outbound-only internet access, with nothing internally hosted that needs to be reachable from the internet.
 
